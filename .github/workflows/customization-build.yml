@@ -1,0 +1,64 @@
+name: BitChord Custom Build
+
+on:
+  push:
+    branches: [my-customization]
+  pull_request:
+    branches: [my-customization]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: custom-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: Test and build Android dev APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Configure optional local properties
+        run: |
+          touch local.properties
+          echo "LASTFM_API_KEY=" >> local.properties
+          echo "LASTFM_SECRET=" >> local.properties
+          echo "LISTEN_TOGETHER_SERVER=https://bitchord-listen-together.onrender.com" >> local.properties
+          echo "ADDON_AUTH_SERVER=" >> local.properties
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x gradlew
+
+      - name: Run Android unit tests
+        run: ./gradlew testDevDebugUnitTest
+
+      - name: Build development APK
+        run: ./gradlew assembleDevDebug
+
+      - name: Upload development APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: bitchord-custom-dev-debug
+          path: app/build/outputs/apk/dev/debug/*.apk
+          if-no-files-found: error
+
+      - name: Upload test reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bitchord-custom-test-reports
+          path: app/build/reports/tests/
+          if-no-files-found: ignore
