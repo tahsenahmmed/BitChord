@@ -23,28 +23,41 @@ import com.music.bitchord.data.settings.AppFont
 // spots (Replay's rank badge) that want that specific red regardless of theme.
 val AccentRed = Color(0xFFFA2D48)
 
+// BitChord's custom dark palette: Spotify-inspired green accents on layered
+// charcoal surfaces. Keep the surfaces neutral so album artwork remains the
+// visual focus and the accent is reserved for meaningful actions and progress.
 private val DarkColors = darkColorScheme(
-    primary = Color.White,
-    onPrimary = Color.Black,
-    background = Color.Black,
-    onBackground = Color.White,
-    surface = Color(0xFF0D0D0F),
-    onSurface = Color.White,
-    surfaceVariant = Color(0xFF1C1C1E),
-    onSurfaceVariant = Color(0xFF8E8E93),
-    outline = Color(0xFF2C2C2E),
+    primary = Color(0xFF1ED760),
+    onPrimary = Color(0xFF071A0D),
+    secondary = Color(0xFF1DB954),
+    onSecondary = Color(0xFF071A0D),
+    tertiary = Color(0xFFB8A1FF),
+    onTertiary = Color(0xFF1A1233),
+    background = Color(0xFF121212),
+    onBackground = Color(0xFFF5F5F5),
+    surface = Color(0xFF181818),
+    onSurface = Color(0xFFF5F5F5),
+    surfaceVariant = Color(0xFF242424),
+    onSurfaceVariant = Color(0xFFB3B3B3),
+    outline = Color(0xFF3A3A3A),
 )
 
+// The light palette stays intentionally restrained, with a darker green that
+// maintains readable contrast on white surfaces.
 private val LightColors = lightColorScheme(
-    primary = Color.Black,
+    primary = Color(0xFF147D3F),
     onPrimary = Color.White,
+    secondary = Color(0xFF168A45),
+    onSecondary = Color.White,
+    tertiary = Color(0xFF6550A4),
+    onTertiary = Color.White,
     background = Color.White,
-    onBackground = Color.Black,
-    surface = Color(0xFFF7F7F9),
-    onSurface = Color.Black,
-    surfaceVariant = Color(0xFFF2F2F7),
-    onSurfaceVariant = Color(0xFF6E6E73),
-    outline = Color(0xFFE5E5EA),
+    onBackground = Color(0xFF171717),
+    surface = Color(0xFFF7F7F7),
+    onSurface = Color(0xFF171717),
+    surfaceVariant = Color(0xFFEFEFEF),
+    onSurfaceVariant = Color(0xFF5F5F5F),
+    outline = Color(0xFFD0D0D0),
 )
 
 /**
