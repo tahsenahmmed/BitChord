@@ -1241,10 +1241,10 @@ private fun TransportGlyph(
 
 /** The skip glyphs' width, and their touch box, beside the larger play button. */
 private val PLAYER_SKIP_ICON_SIZE = 53.dp
-private val PLAYER_SKIP_TOUCH_SIZE = 53.dp
+private val PLAYER_SKIP_TOUCH_SIZE = 56.dp
 
 /** Draw-only diameter shared by expanded playback controls; hit targets stay unchanged. */
-private val PLAYER_PRESS_CIRCLE_DIAMETER = 60.dp
+private val PLAYER_PRESS_CIRCLE_DIAMETER = 64.dp
 
 /**
  * The skip glyphs are drawn a little flatter than they are wide, so the pair
@@ -1252,7 +1252,7 @@ private val PLAYER_PRESS_CIRCLE_DIAMETER = 60.dp
  */
 private const val PLAYER_SKIP_HEIGHT_SCALE = 0.85f
 
-private val BOTTOM_ACTION_SIZE = 44.dp
+private val BOTTOM_ACTION_SIZE = 48.dp
 
 /** What the lyrics and queue glyphs are drawn at inside [BOTTOM_ACTION_SIZE]. */
 private val BOTTOM_ICON_SIZE = 26.dp
