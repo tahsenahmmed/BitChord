@@ -665,7 +665,7 @@ fun RowMoreButton(
         modifier = modifier
             .leftOutOfHeldPicture()
             .hangIntoGutter(ROW_MORE_OUTSET)
-            .size(36.dp)
+            .size(44.dp)
             .menuAnchor()
             .clip(CircleShape)
             .clickable(onClick = onClick),
@@ -681,7 +681,7 @@ fun RowMoreButton(
 }
 
 /** How far a row's [RowMoreButton] reaches past the content edge into the gutter. */
-val ROW_MORE_OUTSET = 14.dp
+val ROW_MORE_OUTSET = 18.dp
 
 /**
  * Lays a trailing control out [outset] narrower than it draws, so it overhangs
@@ -937,7 +937,12 @@ fun MessageState(
             textAlign = TextAlign.Center,
         )
         if (actionLabel != null && onAction != null) {
-            Button(onClick = onAction) { Text(actionLabel) }
+            Button(
+                onClick = onAction,
+                modifier = Modifier.heightIn(min = 48.dp),
+                shape = RoundedCornerShape(16.dp),
+                contentPadding = PaddingValues(horizontal = 24.dp, vertical = 12.dp),
+            ) { Text(actionLabel) }
         }
     }
 }
